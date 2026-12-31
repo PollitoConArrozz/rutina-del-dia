@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rutina del día</string>
+    <string name="open_first">Toca aquí para abrir la app y preparar tus rutinas.</string>
+    <string name="t0">Funcional</string><string name="t1">Localizada</string><string name="t2">Calistenia</string>
+    <color name="hot">#FF6F43</color><color name="plum">#2A1030</color><color name="white">#FFFFFF</color><color name="tab">#FFA27F</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/hot</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/hot</item>
+    </style>
+</resources>

@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+// La firma vive fuera del repositorio: firma.properties (file, password, alias)
+def firma = new Properties()
+def f = rootProject.file('firma.properties')
+if (f.exists()) f.withInputStream { firma.load(it) }
+
+android {
+    namespace 'com.rutinadeldia.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.rutinadeldia.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (f.exists()) release {
+            storeFile rootProject.file(firma.file)
+            storePassword firma.password
+            keyAlias firma.alias
+            keyPassword firma.password
+        }
+    }
+    buildTypes { release { if (f.exists()) signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
